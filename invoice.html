@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Invoice – NewTech</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="../index.html">New<span>Tech</span></a>
+    <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span style="color:#fff;font-size:1.2rem">☰</span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto ms-4 gap-1">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link active" href="history.html">Orders</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <a href="cart.html" class="nav-icon-btn">🛒<span class="badge-count">3</span></a>
+        <a href="login.html" class="btn-primary-custom ms-2" style="padding:.5rem 1.2rem;font-size:.85rem">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="container" style="padding:3rem 1rem">
+  <div class="invoice-box">
+    <div class="invoice-header d-flex justify-content-between align-items-start flex-wrap gap-3">
+      <div>
+        <div class="invoice-title">INVOICE</div>
+        <div style="color:var(--muted);font-size:.9rem">#NT-2024-0024</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800">New<span style="color:var(--accent)">Tech</span></div>
+        <div style="font-size:.85rem;color:var(--muted)">No. 45, Galle Road, Colombo 03<br>+94 11 234 5678 | info@newtech.lk</div>
+      </div>
+    </div>
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem">Bill To</div>
+        <strong>Kavinda Perera</strong><br>
+        <span style="font-size:.9rem;color:var(--muted)">12/A, Temple Road, Colombo 06<br>kavinda@example.com<br>+94 77 123 4567</span>
+      </div>
+      <div class="col-md-6" style="text-align:right">
+        <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem">Invoice Details</div>
+        <div style="font-size:.9rem"><strong>Date:</strong> March 10, 2024<br><strong>Due:</strong> March 10, 2024<br><strong>Payment:</strong> Credit Card</div>
+      </div>
+    </div>
+    <table class="table-custom mb-4">
+      <thead><tr><th>#</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Samsung Galaxy S24 Ultra</strong><br><span style="font-size:.8rem;color:var(--muted)">256GB, Black</span></td><td>1</td><td>LKR 249,999</td><td style="font-weight:700">LKR 249,999</td></tr>
+        <tr><td>2</td><td><strong>Sony WH-1000XM5</strong><br><span style="font-size:.8rem;color:var(--muted)">Wireless Headphones</span></td><td>1</td><td>LKR 89,999</td><td style="font-weight:700">LKR 89,999</td></tr>
+        <tr><td>3</td><td><strong>Apple Watch Series 9</strong><br><span style="font-size:.8rem;color:var(--muted)">45mm Midnight</span></td><td>1</td><td>LKR 109,999</td><td style="font-weight:700">LKR 109,999</td></tr>
+      </tbody>
+    </table>
+    <div class="row justify-content-end">
+      <div class="col-md-5">
+        <div class="d-flex justify-content-between mb-2" style="font-size:.9rem"><span style="color:var(--muted)">Subtotal</span><span>LKR 449,997</span></div>
+        <div class="d-flex justify-content-between mb-2" style="font-size:.9rem"><span style="color:var(--muted)">Discount (TECH25)</span><span style="color:var(--success)">− LKR 22,500</span></div>
+        <div class="d-flex justify-content-between mb-2" style="font-size:.9rem"><span style="color:var(--muted)">Tax (8%)</span><span>LKR 34,200</span></div>
+        <div class="d-flex justify-content-between mb-2" style="font-size:.9rem"><span style="color:var(--muted)">Delivery</span><span style="color:var(--success)">FREE</span></div>
+        <hr style="border-color:var(--border)">
+        <div class="d-flex justify-content-between"><strong style="font-family:'Syne',sans-serif;font-size:1.1rem">TOTAL</strong><strong style="font-family:'Syne',sans-serif;font-size:1.2rem;color:var(--accent)">LKR 461,697</strong></div>
+      </div>
+    </div>
+    <hr style="border-color:var(--border);margin:2rem 0">
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn-primary-custom" onclick="window.print()">🖨️ Print Invoice</button>
+      <a href="history.html" class="btn-outline-custom">← Back to Orders</a>
+    </div>
+    <div style="margin-top:2rem;padding:1rem;background:var(--bg);border-radius:8px;text-align:center;font-size:.85rem;color:var(--muted)">Thank you for shopping with NewTech! For any queries: info@newtech.lk | +94 11 234 5678</div>
+  </div>
+</div>
+<footer><div class="container"><div class="row g-4">
+  <div class="col-md-4"><div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff">New<span style="color:var(--accent)">Tech</span></div></div>
+  <div class="col-6 col-md-4"><h5>Quick Links</h5><a href="products.html">Products</a><a href="cart.html">Cart</a><a href="history.html">Orders</a></div>
+  <div class="col-6 col-md-4"><h5>Contact</h5><p style="font-size:.85rem">📞 +94 11 234 5678</p></div>
+</div><div class="footer-bottom"><p>© 2024 NewTech Electronics.</p></div></div></footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/main.js"></script>
+</body></html>

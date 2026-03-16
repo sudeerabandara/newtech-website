@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Products – NewTech</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="../index.html">New<span>Tech</span></a>
+    <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span style="color:#fff;font-size:1.2rem">☰</span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto ms-4 gap-1">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Deals</a></li>
+        <li class="nav-item"><a class="nav-link" href="history.html">Orders</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <a href="search.html" class="nav-icon-btn">🔍</a>
+        <a href="cart.html" class="nav-icon-btn">🛒<span class="badge-count">3</span></a>
+        <a href="watchlist.html" class="nav-icon-btn">♥<span class="badge-count">5</span></a>
+        <a href="login.html" class="btn-primary-custom ms-2" style="padding:.5rem 1.2rem;font-size:.85rem">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="container">
+    <h1>All Products</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0 mt-2">
+      <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="breadcrumb-item active">Products</li>
+    </ol></nav>
+  </div>
+</div>
+<div class="container mb-5">
+  <div class="row g-4">
+    <!-- SIDEBAR -->
+    <div class="col-lg-3">
+      <div class="filter-sidebar">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="filter-title mb-0">🔧 Filters</div>
+          <button class="btn-outline-custom" style="padding:.3rem .8rem;font-size:.75rem">Clear All</button>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Category</div>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox" checked> Smartphones (120)</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Laptops (85)</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Audio (200)</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Smartwatch (60)</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Cameras (45)</label>
+          <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Monitors (30)</label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Brand</div>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox" checked> Samsung</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Apple</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Sony</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> Dell</label>
+          <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> LG</label>
+        </div>
+        <div class="filter-group price-range">
+          <div class="filter-title">Price Range</div>
+          <input type="range" id="priceRange" min="1000" max="600000" value="300000">
+          <div class="d-flex justify-content-between mt-1" style="font-size:.82rem;color:var(--muted)">
+            <span>LKR 1,000</span><span id="priceVal">LKR 300,000</span>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Rating</div>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="radio" name="rating" checked> ★★★★★ &amp; up</label>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="radio" name="rating"> ★★★★☆ &amp; up</label>
+          <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:.9rem"><input type="radio" name="rating"> ★★★☆☆ &amp; up</label>
+        </div>
+        <div>
+          <div class="filter-title">Availability</div>
+          <label class="d-flex align-items-center gap-2 mb-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox" checked> In Stock</label>
+          <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:.9rem"><input type="checkbox"> On Sale</label>
+        </div>
+      </div>
+    </div>
+    <!-- PRODUCTS -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <p style="color:var(--muted);font-size:.9rem">Showing <strong style="color:var(--text)">1–12</strong> of 240 products</p>
+        <div class="d-flex gap-2 align-items-center">
+          <label style="font-size:.85rem;color:var(--muted)">Sort by:</label>
+          <select class="form-select" style="width:auto;font-size:.85rem">
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest</option>
+            <option>Top Rated</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-3"><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">📱<span class="product-badge new-badge">NEW</span><div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Smartphones</div>
+          <div class="product-name">Samsung Galaxy S24 Ultra</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price"><del>LKR 289,999</del> LKR 249,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">💻<span class="product-badge ">-20%</span><div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Laptops</div>
+          <div class="product-name">MacBook Air M3 15&quot;</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price"><del>LKR 429,999</del> LKR 349,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">🎧<div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Audio</div>
+          <div class="product-name">Sony WH-1000XM5</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price">LKR 89,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">⌚<span class="product-badge new-badge">NEW</span><div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Smartwatch</div>
+          <div class="product-name">Apple Watch Series 9</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price"><del>LKR 129,999</del> LKR 109,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">📱<span class="product-badge ">-10%</span><div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Smartphones</div>
+          <div class="product-name">iPhone 15 Pro Max</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price"><del>LKR 419,999</del> LKR 379,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">💻<div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Laptops</div>
+          <div class="product-name">Dell XPS 15 9530</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price">LKR 299,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">🎧<div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Audio</div>
+          <div class="product-name">Apple AirPods Pro 2</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price">LKR 69,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">📷<div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Cameras</div>
+          <div class="product-name">Sony A7 IV</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price">LKR 549,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">🖥️<span class="product-badge ">-15%</span><div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Monitors</div>
+          <div class="product-name">LG UltraGear 4K 27&quot;</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price"><del>LKR 159,999</del> LKR 135,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">🎮<div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Gaming</div>
+          <div class="product-name">PS5 DualSense</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price">LKR 24,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">📱<div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Smartphones</div>
+          <div class="product-name">Google Pixel 8 Pro</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price">LKR 219,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div><div class="col-6 col-md-3 col-lg-3">
+      <div class="product-card">
+        <div class="product-img">💻<span class="product-badge ">-9%</span><div class="product-wishlist">♡</div></div>
+        <div class="product-body">
+          <div class="product-category">Laptops</div>
+          <div class="product-name">Lenovo ThinkPad X1</div>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-price"><del>LKR 320,000</del> LKR 289,999</div>
+          <div class="product-actions"><button class="btn-cart">Add to Cart</button><a href="product-detail.html" class="btn-view">👁</a></div>
+        </div>
+      </div>
+    </div></div>
+      <nav class="mt-5 d-flex justify-content-center">
+        <ul class="pagination">
+          <li class="page-item disabled"><a class="page-link">‹</a></li>
+          <li class="page-item active"><a class="page-link" style="background:var(--accent);border-color:var(--accent)">1</a></li>
+          <li class="page-item"><a class="page-link">2</a></li>
+          <li class="page-item"><a class="page-link">3</a></li>
+          <li class="page-item"><a class="page-link">4</a></li>
+          <li class="page-item"><a class="page-link">›</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4"><div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:1rem">New<span style="color:var(--accent)">Tech</span></div><p style="font-size:.9rem;line-height:1.7">Sri Lanka's trusted electronics destination since 2015.</p></div>
+      <div class="col-6 col-md-2"><h5>Shop</h5><a href="products.html">Smartphones</a><a href="products.html">Laptops</a><a href="products.html">Audio</a></div>
+      <div class="col-6 col-md-2"><h5>Account</h5><a href="login.html">Login</a><a href="register.html">Register</a><a href="history.html">Orders</a></div>
+      <div class="col-md-4"><h5>Newsletter</h5><div class="d-flex gap-2 mb-2"><input type="email" class="form-control" placeholder="Your email"><button class="btn-primary-custom" style="padding:.65rem 1rem;white-space:nowrap">Subscribe</button></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 NewTech Electronics. All rights reserved.</p></div>
+  </div>
+</footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/main.js"></script>
+</body></html>

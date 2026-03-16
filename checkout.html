@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout – NewTech</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="../index.html">NEW<span>TECH</span></a>
+    <div class="ms-auto d-flex gap-3 align-items-center">
+      <button class="nav-icon-btn" onclick="location.href='cart.html'"><i class="bi bi-bag"></i><span class="badge-count cart-badge">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="container" style="padding:2rem 0 5rem">
+  <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#fff;letter-spacing:1px;margin-bottom:2rem">CHECKOUT</h2>
+
+  <!-- Steps -->
+  <div class="step-bar mb-4">
+    <div class="step active"><div class="step-circle">1</div><div class="step-label">Address</div></div>
+    <div class="step-line"></div>
+    <div class="step" id="step2"><div class="step-circle">2</div><div class="step-label">Payment</div></div>
+    <div class="step-line"></div>
+    <div class="step" id="step3"><div class="step-circle">3</div><div class="step-label">Review</div></div>
+    <div class="step-line"></div>
+    <div class="step" id="step4"><div class="step-circle"><i class="bi bi-check"></i></div><div class="step-label">Confirm</div></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+
+      <!-- STEP 1: ADDRESS -->
+      <div id="s1" class="form-box">
+        <h5 style="color:#fff;font-weight:600;margin-bottom:1.5rem"><i class="bi bi-geo-alt me-2" style="color:var(--primary)"></i>Delivery Address</h5>
+        <div class="row g-3">
+          <div class="col-6"><label class="form-label">First Name</label><input type="text" class="form-control-custom" value="Kamal" placeholder="First Name"></div>
+          <div class="col-6"><label class="form-label">Last Name</label><input type="text" class="form-control-custom" value="Perera" placeholder="Last Name"></div>
+          <div class="col-12"><label class="form-label">Street Address</label><input type="text" class="form-control-custom" value="123, Galle Road" placeholder="Street Address"></div>
+          <div class="col-12"><label class="form-label">Apt / Suite (optional)</label><input type="text" class="form-control-custom" placeholder="Apartment, suite, etc."></div>
+          <div class="col-md-4">
+            <label class="form-label">City</label>
+            <select class="form-control-custom">
+              <option selected>Colombo</option><option>Kandy</option><option>Galle</option><option>Negombo</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Province</label>
+            <select class="form-control-custom">
+              <option selected>Western</option><option>Central</option><option>Southern</option>
+            </select>
+          </div>
+          <div class="col-md-4"><label class="form-label">Postal Code</label><input type="text" class="form-control-custom" value="00300" placeholder="Postal Code"></div>
+          <div class="col-12"><label class="form-label">Phone Number</label><input type="tel" class="form-control-custom" value="+94 77 123 4567" placeholder="Phone"></div>
+          <div class="col-12">
+            <div style="font-weight:600;color:#fff;margin-bottom:.75rem">Delivery Method</div>
+            <div class="d-flex gap-3 flex-wrap">
+              <label style="flex:1;min-width:160px;cursor:pointer">
+                <input type="radio" name="delivery" style="display:none" checked>
+                <div class="delv-opt selected" style="background:var(--bg-card2);border:2px solid var(--primary);border-radius:10px;padding:1rem">
+                  <div style="font-weight:600;color:#fff"><i class="bi bi-truck me-2" style="color:var(--primary)"></i>Standard</div>
+                  <div style="color:var(--text-muted);font-size:.85rem">3–5 days</div>
+                  <div style="color:var(--success);font-weight:600;margin-top:.3rem">Free</div>
+                </div>
+              </label>
+              <label style="flex:1;min-width:160px;cursor:pointer">
+                <input type="radio" name="delivery" style="display:none">
+                <div style="background:var(--bg-card2);border:2px solid var(--border);border-radius:10px;padding:1rem">
+                  <div style="font-weight:600;color:#fff"><i class="bi bi-lightning-charge me-2" style="color:var(--warning)"></i>Express</div>
+                  <div style="color:var(--text-muted);font-size:.85rem">1–2 days</div>
+                  <div style="color:var(--warning);font-weight:600;margin-top:.3rem">$9.99</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary-custom mt-4" style="padding:.75rem 2rem" onclick="goStep(2)">Continue to Payment <i class="bi bi-arrow-right ms-1"></i></button>
+      </div>
+
+      <!-- STEP 2: PAYMENT -->
+      <div id="s2" class="form-box" style="display:none">
+        <h5 style="color:#fff;font-weight:600;margin-bottom:1.5rem"><i class="bi bi-credit-card me-2" style="color:var(--primary)"></i>Payment Method</h5>
+        <div class="d-flex gap-2 mb-4">
+          <button id="pm-card" onclick="setPM('card')" style="flex:1;padding:.6rem;border:2px solid var(--primary);border-radius:8px;background:rgba(0,212,255,.08);color:var(--primary);font-weight:600;cursor:pointer"><i class="bi bi-credit-card me-1"></i>Card</button>
+          <button id="pm-cod" onclick="setPM('cod')" style="flex:1;padding:.6rem;border:2px solid var(--border);border-radius:8px;background:transparent;color:var(--text-muted);font-weight:600;cursor:pointer"><i class="bi bi-cash me-1"></i>Cash on Delivery</button>
+          <button id="pm-pp" onclick="setPM('pp')" style="flex:1;padding:.6rem;border:2px solid var(--border);border-radius:8px;background:transparent;color:var(--text-muted);font-weight:600;cursor:pointer"><i class="bi bi-paypal me-1"></i>PayPal</button>
+        </div>
+        <div id="card-form">
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label">Name on Card</label><input type="text" class="form-control-custom" placeholder="John Doe"></div>
+            <div class="col-12">
+              <label class="form-label">Card Number</label>
+              <div style="position:relative">
+                <input type="text" class="form-control-custom" placeholder="1234  5678  9012  3456" style="padding-right:3.5rem">
+                <i class="bi bi-credit-card" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+              </div>
+            </div>
+            <div class="col-6"><label class="form-label">Expiry Date</label><input type="text" class="form-control-custom" placeholder="MM / YY"></div>
+            <div class="col-6"><label class="form-label">CVV</label><input type="text" class="form-control-custom" placeholder="•••"></div>
+            <div class="col-12">
+              <label style="display:flex;align-items:center;gap:.75rem;cursor:pointer;font-size:.9rem;color:var(--text-muted)">
+                <input type="checkbox" style="accent-color:var(--primary)"> Save this card for future purchases
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mt-4">
+          <button class="btn-outline-custom" onclick="goStep(1)"><i class="bi bi-arrow-left me-1"></i>Back</button>
+          <button class="btn-primary-custom" style="padding:.75rem 2rem" onclick="goStep(3)">Review Order <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 3: REVIEW -->
+      <div id="s3" class="form-box" style="display:none">
+        <h5 style="color:#fff;font-weight:600;margin-bottom:1.5rem"><i class="bi bi-check-square me-2" style="color:var(--primary)"></i>Review Order</h5>
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem">
+          <div class="d-flex justify-content-between align-items-center mb-2"><span style="font-weight:600;color:#fff">Delivery to</span><button style="background:none;border:none;color:var(--primary);cursor:pointer;font-size:.85rem">Edit</button></div>
+          <div style="color:var(--text-muted);font-size:.9rem">Kamal Perera · 123, Galle Road, Colombo 00300 · +94 77 123 4567</div>
+        </div>
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem">
+          <div class="d-flex justify-content-between align-items-center mb-2"><span style="font-weight:600;color:#fff">Payment</span><button style="background:none;border:none;color:var(--primary);cursor:pointer;font-size:.85rem">Edit</button></div>
+          <div style="color:var(--text-muted);font-size:.9rem">Visa •••• •••• •••• 3456</div>
+        </div>
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+          <div style="font-weight:600;color:#fff;margin-bottom:.75rem">Items</div>
+          <div id="reviewItems" style="color:var(--text-muted);font-size:.9rem">No items in cart.</div>
+        </div>
+        <div class="d-flex gap-3 mt-4">
+          <button class="btn-outline-custom" onclick="goStep(2)"><i class="bi bi-arrow-left me-1"></i>Back</button>
+          <button class="btn-primary-custom" style="padding:.75rem 2rem;background:var(--success)" onclick="placeOrder()"><i class="bi bi-bag-check me-2"></i>Place Order</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: CONFIRMATION -->
+      <div id="s4" class="form-box text-center" style="display:none">
+        <div style="width:80px;height:80px;background:rgba(0,230,118,.1);border:2px solid var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem">
+          <i class="bi bi-check-lg" style="font-size:2.5rem;color:var(--success)"></i>
+        </div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#fff;letter-spacing:1px">ORDER PLACED!</h3>
+        <p style="color:var(--text-muted);margin-bottom:.5rem">Thank you for shopping at NewTech</p>
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.5rem;display:inline-block;margin:1rem 0">
+          <div style="color:var(--text-muted);font-size:.85rem">Order Number</div>
+          <div style="font-weight:700;color:var(--primary);font-size:1.2rem">#NT-2024-00847</div>
+        </div>
+        <p style="color:var(--text-muted);font-size:.9rem">A confirmation email has been sent to your inbox.</p>
+        <div class="d-flex gap-3 justify-content-center mt-3">
+          <a href="history.html" class="btn-outline-custom">View Order History</a>
+          <a href="../index.html" class="btn-primary-custom">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY SIDEBAR -->
+    <div class="col-lg-4">
+      <div class="sidebar">
+        <div class="sidebar-title">Order Summary</div>
+        <div id="sidebarItems" style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Loading…</div>
+        <div style="border-top:1px solid var(--border);padding-top:.75rem">
+          <div class="d-flex justify-content-between mb-1" style="font-size:.9rem;color:var(--text-muted)"><span>Subtotal</span><span id="s-sub" style="color:var(--text)">$0</span></div>
+          <div class="d-flex justify-content-between mb-1" style="font-size:.9rem;color:var(--text-muted)"><span>Shipping</span><span style="color:var(--success)">Free</span></div>
+          <div class="d-flex justify-content-between mb-2" style="font-size:.9rem;color:var(--text-muted)"><span>Tax (8%)</span><span id="s-tax" style="color:var(--text)">$0</span></div>
+          <div class="d-flex justify-content-between" style="font-weight:700;color:#fff"><span>Total</span><span id="s-total" style="color:var(--primary)">$0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="container"><div class="footer-bottom text-center">© 2024 NewTech. All rights reserved.</div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/app.js"></script>
+<script>
+function goStep(n){
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('s'+i).style.display=i===n?'block':'none';
+    const sc=document.querySelector(`.step:nth-child(${i*2-1}) .step-circle`);
+    if(sc){
+      if(i<n){sc.parentElement.className='step done';}
+      else if(i===n){sc.parentElement.className='step active';}
+      else{sc.parentElement.className='step';}
+    }
+  });
+}
+function setPM(m){
+  ['card','cod','pp'].forEach(x=>{
+    const b=document.getElementById('pm-'+x);
+    b.style.borderColor=x===m?'var(--primary)':'var(--border)';
+    b.style.color=x===m?'var(--primary)':'var(--text-muted)';
+    b.style.background=x===m?'rgba(0,212,255,.08)':'transparent';
+  });
+  document.getElementById('card-form').style.display=m==='card'?'block':'none';
+}
+function placeOrder(){
+  localStorage.setItem('nt_cart','[]');
+  goStep(4);
+  updateBadges();
+}
+function loadSummary(){
+  const cart=JSON.parse(localStorage.getItem('nt_cart')||'[]');
+  if(!cart.length){
+    document.getElementById('sidebarItems').textContent='No items.';
+    return;
+  }
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('sidebarItems').innerHTML=cart.map(i=>`<div class="d-flex justify-content-between mb-2"><span>${i.name} ×${i.qty}</span><span style="color:#fff">$${(i.price*i.qty).toFixed(2)}</span></div>`).join('');
+  document.getElementById('s-sub').textContent='$'+total.toFixed(2);
+  document.getElementById('s-tax').textContent='$'+(total*.08).toFixed(2);
+  document.getElementById('s-total').textContent='$'+(total*1.08).toFixed(2);
+  document.getElementById('reviewItems').innerHTML=cart.map(i=>`<div class="d-flex justify-content-between mb-2"><span>${i.name} ×${i.qty}</span><span style="color:#fff">$${(i.price*i.qty).toFixed(2)}</span></div>`).join('');
+}
+document.addEventListener('DOMContentLoaded',loadSummary);
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage Products – NewTech Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<aside class="admin-sidebar">
+  <div class="brand">NEW<span style="color:var(--accent)">TECH</span></div>
+  <nav style="padding:1rem 0">
+    <a href="admin-panel.html" class="admin-nav-link"><i class="bi bi-grid-1x2"></i>Dashboard</a>
+    <a href="admin-products.html" class="admin-nav-link active"><i class="bi bi-box-seam"></i>Products</a>
+    <a href="admin-users.html" class="admin-nav-link"><i class="bi bi-people"></i>Users</a>
+    <a href="#" class="admin-nav-link"><i class="bi bi-bag-check"></i>Orders</a>
+    <a href="#" class="admin-nav-link"><i class="bi bi-bar-chart"></i>Analytics</a>
+    <a href="#" class="admin-nav-link"><i class="bi bi-gear"></i>Settings</a>
+  </nav>
+  <div style="position:absolute;bottom:1.5rem;left:0;right:0;padding:0 1.5rem">
+    <a href="admin-login.html" class="admin-nav-link" style="color:var(--danger)"><i class="bi bi-box-arrow-right"></i>Logout</a>
+  </div>
+</aside>
+
+<main class="admin-content">
+  <div class="admin-topbar">
+    <div>
+      <h5 style="color:#fff;margin:0;font-weight:600">Manage Products</h5>
+      <div style="color:var(--text-muted);font-size:.85rem">Add, edit, and manage product listings</div>
+    </div>
+    <div class="d-flex gap-2">
+      <input type="text" class="search-bar" placeholder="Search products…" style="width:220px">
+      <button class="btn-primary-custom" style="padding:.5rem 1.2rem;font-size:.9rem" onclick="showForm()"><i class="bi bi-plus-circle me-1"></i>Add Product</button>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT FORM -->
+  <div id="productForm" style="display:none" class="form-box mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 style="color:#fff;margin:0;font-weight:600" id="formTitle">Add New Product</h6>
+      <button onclick="hideForm()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Product Name *</label>
+        <input type="text" class="form-control-custom" id="pName" placeholder="e.g. iPhone 15 Pro">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Brand *</label>
+        <input type="text" class="form-control-custom" id="pBrand" placeholder="e.g. Apple">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Category *</label>
+        <select class="form-control-custom" id="pCat">
+          <option value="">Select Category</option>
+          <option>Phones</option><option>Laptops</option><option>Tablets</option>
+          <option>Audio</option><option>TVs</option><option>Cameras</option><option>Gaming</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Price ($) *</label>
+        <input type="number" class="form-control-custom" id="pPrice" placeholder="0.00" min="0">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Original Price ($)</label>
+        <input type="number" class="form-control-custom" id="pOld" placeholder="0.00" min="0">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Stock Quantity *</label>
+        <input type="number" class="form-control-custom" id="pStock" placeholder="0" min="0">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">SKU</label>
+        <input type="text" class="form-control-custom" id="pSku" placeholder="e.g. APL-IP15P-128">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Status</label>
+        <select class="form-control-custom" id="pStatus">
+          <option>Active</option><option>Draft</option><option>Out of Stock</option><option>Discontinued</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Description</label>
+        <textarea class="form-control-custom" rows="3" placeholder="Product description…" style="resize:vertical"></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Product Tags</label>
+        <input type="text" class="form-control-custom" placeholder="new, sale, featured (comma separated)">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Product Image URL</label>
+        <input type="text" class="form-control-custom" placeholder="https://…">
+      </div>
+      <div class="col-12">
+        <div class="d-flex align-items-center gap-3">
+          <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.9rem;color:var(--text)"><input type="checkbox" checked style="accent-color:var(--primary)"> Visible on storefront</label>
+          <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.9rem;color:var(--text)"><input type="checkbox" style="accent-color:var(--primary)"> Featured product</label>
+          <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.9rem;color:var(--text)"><input type="checkbox" style="accent-color:var(--primary)"> Free shipping</label>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex gap-3 mt-4">
+      <button class="btn-primary-custom" onclick="saveProduct()"><i class="bi bi-check2 me-1"></i>Save Product</button>
+      <button class="btn-outline-custom" onclick="hideForm()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.75rem 1.25rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem">
+    <select class="form-control-custom" style="width:auto;padding:.4rem .75rem;font-size:.85rem">
+      <option>All Categories</option><option>Phones</option><option>Laptops</option><option>Tablets</option><option>Audio</option>
+    </select>
+    <select class="form-control-custom" style="width:auto;padding:.4rem .75rem;font-size:.85rem">
+      <option>All Status</option><option>Active</option><option>Draft</option><option>Out of Stock</option>
+    </select>
+    <select class="form-control-custom" style="width:auto;padding:.4rem .75rem;font-size:.85rem">
+      <option>Sort: Newest</option><option>Price Asc</option><option>Price Desc</option><option>Name A-Z</option>
+    </select>
+    <div style="color:var(--text-muted);font-size:.85rem;margin-left:auto">Showing 12 of 2,412</div>
+  </div>
+
+  <!-- PRODUCTS TABLE -->
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+    <div style="overflow-x:auto">
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th><input type="checkbox" style="accent-color:var(--primary)"></th>
+            <th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productsTable"></tbody>
+      </table>
+    </div>
+    <div style="padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <div style="color:var(--text-muted);font-size:.85rem">Page 1 of 202</div>
+      <div class="d-flex gap-1">
+        <button style="background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;padding:.4rem .75rem;color:var(--text-muted);cursor:pointer"><i class="bi bi-chevron-left"></i></button>
+        <button style="background:var(--primary);border:none;border-radius:6px;padding:.4rem .75rem;color:var(--bg-dark);font-weight:700;cursor:pointer">1</button>
+        <button style="background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;padding:.4rem .75rem;color:var(--text-muted);cursor:pointer">2</button>
+        <button style="background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;padding:.4rem .75rem;color:var(--text-muted);cursor:pointer">3</button>
+        <button style="background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;padding:.4rem .75rem;color:var(--text-muted);cursor:pointer"><i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/app.js"></script>
+<script>
+const products=[
+  {id:1,name:'iPhone 15 Pro',brand:'Apple',sku:'APL-IP15P-128',cat:'Phones',price:1299,stock:132,status:'Active'},
+  {id:2,name:'MacBook Air M3',brand:'Apple',sku:'APL-MBA-M3-256',cat:'Laptops',price:1099,stock:67,status:'Active'},
+  {id:3,name:'Sony WH-1000XM5',brand:'Sony',sku:'SNY-WH1000-XM5',cat:'Audio',price:349,stock:245,status:'Active'},
+  {id:4,name:'Samsung Galaxy S24',brand:'Samsung',sku:'SAM-GS24-128',cat:'Phones',price:999,stock:0,status:'Out of Stock'},
+  {id:5,name:'iPad Pro 12.9"',brand:'Apple',sku:'APL-IPP129-256',cat:'Tablets',price:1199,stock:88,status:'Active'},
+  {id:6,name:'LG OLED 55"',brand:'LG',sku:'LG-OLED55-4K',cat:'TVs',price:1499,stock:23,status:'Active'},
+  {id:7,name:'Canon EOS R50',brand:'Canon',sku:'CAN-EOSR50-18-45',cat:'Cameras',price:799,stock:44,status:'Active'},
+  {id:8,name:'PlayStation 5',brand:'Sony',sku:'SNY-PS5-825',cat:'Gaming',price:499,stock:0,status:'Out of Stock'},
+  {id:9,name:'Dell XPS 15',brand:'Dell',sku:'DEL-XPS15-I7',cat:'Laptops',price:1599,stock:31,status:'Draft'},
+  {id:10,name:'AirPods Pro',brand:'Apple',sku:'APL-APP2-USB',cat:'Audio',price:249,stock:320,status:'Active'},
+  {id:11,name:'Samsung 4K TV',brand:'Samsung',sku:'SAM-TV55-4K',cat:'TVs',price:799,stock:15,status:'Active'},
+  {id:12,name:'GoPro Hero 12',brand:'GoPro',sku:'GPR-H12-BLK',cat:'Cameras',price:399,stock:76,status:'Active'},
+];
+
+function statusBadge(s){
+  const map={Active:`background:rgba(0,230,118,.1);color:var(--success);border:1px solid var(--success)`,
+    'Out of Stock':`background:rgba(255,71,87,.1);color:var(--danger);border:1px solid var(--danger)`,
+    Draft:`background:rgba(255,211,42,.1);color:var(--warning);border:1px solid var(--warning)`};
+  return `<span style="${map[s]||''};border-radius:5px;padding:.15rem .6rem;font-size:.75rem;font-weight:600">${s}</span>`;
+}
+function renderTable(){
+  document.getElementById('productsTable').innerHTML=products.map(p=>`
+  <tr>
+    <td><input type="checkbox" style="accent-color:var(--primary)"></td>
+    <td><div style="font-weight:600;color:#fff">${p.name}</div><div style="color:var(--text-muted);font-size:.8rem">${p.brand}</div></td>
+    <td style="color:var(--text-muted);font-size:.85rem">${p.sku}</td>
+    <td><span class="tag">${p.cat}</span></td>
+    <td style="font-weight:600;color:var(--primary)">$${p.price}</td>
+    <td style="color:${p.stock===0?'var(--danger)':p.stock<30?'var(--warning)':'var(--success)'};font-weight:600">${p.stock===0?'Out':''+p.stock}</td>
+    <td>${statusBadge(p.status)}</td>
+    <td>
+      <div class="d-flex gap-2">
+        <button onclick="editProduct(${p.id})" style="background:none;border:none;color:var(--primary);cursor:pointer" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button style="background:none;border:none;color:var(--danger);cursor:pointer" title="Delete"><i class="bi bi-trash"></i></button>
+      </div>
+    </td>
+  </tr>`).join('');
+}
+renderTable();
+
+function showForm(){document.getElementById('productForm').style.display='block';document.getElementById('formTitle').textContent='Add New Product';window.scrollTo({top:0,behavior:'smooth'});}
+function hideForm(){document.getElementById('productForm').style.display='none';}
+function editProduct(id){
+  const p=products.find(x=>x.id===id);
+  document.getElementById('pName').value=p.name;
+  document.getElementById('pBrand').value=p.brand;
+  document.getElementById('pPrice').value=p.price;
+  document.getElementById('pStock').value=p.stock;
+  document.getElementById('pSku').value=p.sku;
+  document.getElementById('formTitle').textContent='Edit Product';
+  showForm();
+}
+function saveProduct(){
+  const name=document.getElementById('pName').value;
+  if(!name){alert('Product name is required!');return;}
+  showToast('Product saved successfully!');
+  hideForm();
+}
+</script>
+</body>
+</html>

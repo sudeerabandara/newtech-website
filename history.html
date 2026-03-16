@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Order History – NewTech</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body><nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="../index.html">New<span>Tech</span></a>
+    <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span style="color:#fff;font-size:1.2rem">☰</span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto ms-4 gap-1">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link active" href="history.html">Orders</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <a href="cart.html" class="nav-icon-btn">🛒<span class="badge-count">3</span></a>
+        <a href="login.html" class="btn-primary-custom ms-2" style="padding:.5rem 1.2rem;font-size:.85rem">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="page-header"><div class="container">
+  <h1>📦 Order History</h1>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0 mt-2">
+    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+    <li class="breadcrumb-item active">Order History</li>
+  </ol></nav>
+</div></div>
+<div class="container mb-5">
+  <!-- Stats -->
+  <div class="row g-4 mb-5">
+    <div class="col-6 col-md-3"><div class="stat-card d-flex align-items-center gap-3"><div class="stat-icon" style="background:rgba(255,77,0,.1);color:var(--accent)">📦</div><div><div class="stat-value">24</div><div class="stat-label">Total Orders</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card d-flex align-items-center gap-3"><div class="stat-icon" style="background:rgba(0,196,125,.1);color:var(--success)">✅</div><div><div class="stat-value">21</div><div class="stat-label">Delivered</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card d-flex align-items-center gap-3"><div class="stat-icon" style="background:rgba(255,179,0,.1);color:var(--warning)">🚚</div><div><div class="stat-value">2</div><div class="stat-label">In Transit</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card d-flex align-items-center gap-3"><div class="stat-icon" style="background:rgba(0,212,255,.1);color:var(--accent2)">💰</div><div><div class="stat-value">LKR 1.2M</div><div class="stat-label">Total Spent</div></div></div></div>
+  </div>
+  <!-- Order Tracker -->
+  <div style="background:var(--card);border-radius:12px;padding:2rem;border:1px solid var(--border);margin-bottom:2rem">
+    <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+      <div>
+        <h6 style="font-weight:700;margin-bottom:.2rem">Order #NT-2024-0024</h6>
+        <div style="font-size:.85rem;color:var(--muted)">Placed on March 10, 2024 · 3 items</div>
+      </div>
+      <span class="badge-status badge-warning">🚚 In Transit</span>
+    </div>
+    <div class="d-flex mb-4" style="gap:0">
+      <div class="order-step done"><div class="step-dot">✓</div><div style="font-size:.75rem;color:var(--muted)">Placed</div></div>
+      <div class="order-step done"><div class="step-dot">✓</div><div style="font-size:.75rem;color:var(--muted)">Confirmed</div></div>
+      <div class="order-step done"><div class="step-dot">✓</div><div style="font-size:.75rem;color:var(--muted)">Packed</div></div>
+      <div class="order-step active"><div class="step-dot">→</div><div style="font-size:.75rem;color:var(--muted)">Shipped</div></div>
+      <div class="order-step"><div class="step-dot"></div><div style="font-size:.75rem;color:var(--muted)">Delivered</div></div>
+    </div>
+    <a href="invoice.html" class="btn-outline-custom" style="font-size:.8rem;padding:.4rem .9rem">View Invoice</a>
+  </div>
+  <!-- Table -->
+  <div style="overflow-x:auto">
+    <table class="table-custom">
+      <thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>#NT-2024-0024</strong></td><td>Mar 10, 2024</td><td>Samsung S24 + 2 more</td><td style="font-weight:700;color:var(--accent)">LKR 449,997</td><td><span class="badge-status badge-warning">In Transit</span></td><td><a href="invoice.html" style="color:var(--accent);font-size:.85rem;font-weight:600">View</a></td></tr>
+        <tr><td><strong>#NT-2024-0018</strong></td><td>Feb 22, 2024</td><td>MacBook Air M3</td><td style="font-weight:700;color:var(--accent)">LKR 349,999</td><td><span class="badge-status badge-success">Delivered</span></td><td><a href="invoice.html" style="color:var(--accent);font-size:.85rem;font-weight:600">View</a></td></tr>
+        <tr><td><strong>#NT-2024-0011</strong></td><td>Jan 15, 2024</td><td>Sony WH-1000XM5</td><td style="font-weight:700;color:var(--accent)">LKR 89,999</td><td><span class="badge-status badge-success">Delivered</span></td><td><a href="invoice.html" style="color:var(--accent);font-size:.85rem;font-weight:600">View</a></td></tr>
+        <tr><td><strong>#NT-2023-0089</strong></td><td>Dec 5, 2023</td><td>Apple Watch S9 + AirPods</td><td style="font-weight:700;color:var(--accent)">LKR 179,998</td><td><span class="badge-status badge-success">Delivered</span></td><td><a href="invoice.html" style="color:var(--accent);font-size:.85rem;font-weight:600">View</a></td></tr>
+        <tr><td><strong>#NT-2023-0076</strong></td><td>Nov 18, 2023</td><td>LG Monitor 27"</td><td style="font-weight:700;color:var(--accent)">LKR 135,999</td><td><span class="badge-status badge-success">Delivered</span></td><td><a href="invoice.html" style="color:var(--accent);font-size:.85rem;font-weight:600">View</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<footer><div class="container"><div class="row g-4">
+  <div class="col-md-4"><div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff">New<span style="color:var(--accent)">Tech</span></div></div>
+  <div class="col-6 col-md-4"><h5>Quick Links</h5><a href="products.html">Products</a><a href="cart.html">Cart</a><a href="history.html">Orders</a></div>
+  <div class="col-6 col-md-4"><h5>Contact</h5><p style="font-size:.85rem">📞 +94 11 234 5678</p></div>
+</div><div class="footer-bottom"><p>© 2024 NewTech Electronics.</p></div></div></footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/main.js"></script>
+</body></html>

@@ -1,0 +1,30 @@
+<!-- NAVBAR COMPONENT (copy into each page inside <body>) -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="../index.html">NEW<span>TECH</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-3">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <div>
+          <input type="text" class="search-bar" placeholder="Search products…">
+        </div>
+        <button class="nav-icon-btn" onclick="window.location.href='watchlist.html'">
+          <i class="bi bi-heart"></i>
+          <span class="badge-count watch-badge">0</span>
+        </button>
+        <button class="nav-icon-btn" onclick="window.location.href='cart.html'">
+          <i class="bi bi-bag"></i>
+          <span class="badge-count cart-badge">0</span>
+        </button>
+        <a href="login.html" class="btn-primary-custom" style="padding:.45rem 1.2rem;font-size:.9rem;">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
